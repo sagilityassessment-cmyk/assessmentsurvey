@@ -160,9 +160,10 @@ button { font: inherit; }
 }
 @media (max-width: 700px) {
   .two-columns { grid-template-columns: 1fr; }
-  .rating-row { display: flex; align-items: stretch; justify-content: stretch; gap: 7px; padding: 0 4px 6px; overflow-x: auto; overscroll-behavior-x: contain; }
-  .rating-option { position: relative; flex: 1 1 0; min-width: 0; height: 104px; min-height: 104px; padding-left: 4px; padding-right: 4px; }
-  .rating-row[data-rating='experienceScore'] .rating-option { flex: 0 0 54px; min-width: 54px; height: 68px; min-height: 68px; }
+  .rating-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: stretch; gap: 7px; padding: 0 0 6px; overflow: visible; }
+  .rating-option { position: relative; min-width: 0; width: 100%; height: 104px; min-height: 104px; padding-left: 4px; padding-right: 4px; }
+  .rating-row[data-rating='experienceScore'] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .rating-row[data-rating='experienceScore'] .rating-option { width: 100%; min-width: 0; height: 68px; min-height: 68px; }
   .rating-row[data-rating='experienceScore'] .rating-option span { font-size: 23px; }
   .rating-scale-hint { font-size: 13px; }
   .rating-option span { position: absolute; top: 8px; left: 0; width: 100%; height: 56px; min-height: 56px; }
